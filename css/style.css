@@ -28,7 +28,6 @@ body.light-mode {
 }
 
 html {
-    /* ✅ Removed scroll-behavior: smooth; JS now handles the smooth scrolling */
     scroll-snap-type: y proximity;
     scroll-padding-top: var(--nav-height);
     scrollbar-width: thin;
@@ -815,7 +814,8 @@ body.light-mode .footer-bottom { border-top: 1px solid rgba(0, 0, 0, 0.1); }
         right: 0;
         bottom: 0;
         left: 0;
-        padding-top: var(--nav-height);
+        /* ✅ Changed padding to make room for the X button */
+        padding-top: calc(var(--nav-height) + 70px); 
         background-color: var(--bg-color);
         flex-direction: column;
         align-items: center;
@@ -839,11 +839,12 @@ body.light-mode .footer-bottom { border-top: 1px solid rgba(0, 0, 0, 0.1); }
         visibility: visible;
     }
 
+    /* ✅ FIXED X BUTTON POSITION */
     .close-menu-btn {
         display: flex;
         position: absolute;
-        top: 20px;
-        right: 20px;
+        top: calc(var(--nav-height) + 20px); /* Just below navbar */
+        right: 5%; /* Aligned with navbar padding */
         width: 44px;
         height: 44px;
         background: rgba(255, 255, 255, 0.05);
@@ -854,12 +855,14 @@ body.light-mode .footer-bottom { border-top: 1px solid rgba(0, 0, 0, 0.1); }
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: background 0.3s, color 0.3s;
-        z-index: 1000;
+        transition: background 0.3s, color 0.3s, transform 0.2s;
+        z-index: 1001;
     }
-    .close-menu-btn:hover {
+
+    .close-menu-btn:hover, .close-menu-btn:active {
         background: rgba(59, 130, 246, 0.2);
         color: var(--primary-color);
+        transform: scale(1.05);
     }
 
     .nav-links li { width: 100%; text-align: center; }
