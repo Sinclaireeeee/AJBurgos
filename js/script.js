@@ -14,22 +14,18 @@ themeToggleBtn.addEventListener('click', () => {
     }
 });
 
-// --- MOBILE HAMBURGER MENU (Lag-free & Jump-free) ---
+// --- NAVBAR & MOBILE MENU SETUP ---
+const navbar = document.getElementById('navbar');
 const hamburger = document.getElementById('hamburger');
 const hamburgerIcon = hamburger.querySelector('i');
-const navLinksList = document.querySelectorAll('.nav-links a');
-const navbar = document.getElementById('navbar');
+const closeMenuBtn = document.getElementById('close-menu-btn');
+const allAnchorLinks = document.querySelectorAll('a[href^="#"]'); // ✅ Grab ALL anchor links
 
 let savedScrollY = 0;
 
 function openMenu() {
-    // Save current scroll position
     savedScrollY = window.scrollY || window.pageYOffset || 0;
-
-    // ✅ PERF FIX: Set CSS variable (CSS handles the position:fixed lock)
     document.documentElement.style.setProperty('--scroll-y', `${savedScrollY}px`);
-
-    // Single class toggle
     document.body.classList.add('menu-open');
 
     hamburger.classList.add('active');
@@ -37,15 +33,16 @@ function openMenu() {
     hamburgerIcon.classList.replace('fa-bars', 'fa-xmark');
 }
 
-function closeMenu() {
+function closeMenu(restoreScroll = true) {
     document.body.classList.remove('menu-open');
 
     hamburger.classList.remove('active');
     hamburger.setAttribute('aria-expanded', 'false');
     hamburgerIcon.classList.replace('fa-xmark', 'fa-bars');
 
-    // ✅ PERF FIX: Instant scroll restore (bypasses `scroll-behavior: smooth` on <html>)
-    window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' });
+    if (restoreScroll) {
+        window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' });
+    }
 }
 
 hamburger.addEventListener('click', () => {
@@ -56,33 +53,66 @@ hamburger.addEventListener('click', () => {
     }
 });
 
-// Close menu when any nav link is tapped
-navLinksList.forEach(link => {
-    link.addEventListener('click', closeMenu);
+if (closeMenuBtn) {
+    closeMenuBtn.addEventListener('click', () => closeMenu());
+}
+
+// ✅ THE FIX: Handle ALL internal anchor links smoothly (PC & Mobile)
+allAnchorLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (!targetElement) return;
+
+        // Stop the browser's native jump-to-top behavior
+        e.preventDefault(); 
+
+        // If mobile menu is open, close it WITHOUT restoring scroll yet
+        if (document.body.classList.contains('menu-open')) {
+            closeMenu(false);
+            // Instantly restore to the position where the menu was opened
+            window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' });
+        }
+
+        // Wait a frame for layout to settle, then smooth-scroll from current position to target
+        requestAnimationFrame(() => {
+            const navH = navbar.offsetHeight;
+            // If clicking Home, just go to 0. Otherwise, calculate target minus navbar height.
+            const targetY = targetId === '#home' ? 0 : targetElement.getBoundingClientRect().top + window.scrollY - navH;
+            
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+            
+            // Update URL hash without causing a jump
+            if (history.pushState) {
+                history.pushState(null, null, targetId);
+            } else {
+                location.hash = targetId;
+            }
+        });
+    });
 });
 
-// Close on outside click
 document.addEventListener('click', (e) => {
     if (document.body.classList.contains('menu-open')) {
         if (!navbar.contains(e.target)) closeMenu();
     }
 });
 
-// Close on Escape key
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
         closeMenu();
     }
 });
 
-// Close if viewport resizes back to desktop
 window.addEventListener('resize', () => {
     if (window.innerWidth > 900 && document.body.classList.contains('menu-open')) {
         closeMenu();
     }
 });
 
-// --- NAVBAR + ACTIVE-SECTION ---
+// --- ACTIVE SECTION HIGHLIGHT ---
 const sections = document.querySelectorAll('header[id], section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 
