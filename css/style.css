@@ -33,7 +33,7 @@ html {
     scroll-padding-top: var(--nav-height);
     scrollbar-width: thin;
     scrollbar-color: var(--primary-color) var(--bg-color);
-    overflow-x: clip;               /* ← NEW: prevents horizontal page swipe */
+    overflow-x: clip;
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -55,7 +55,7 @@ body {
     color: var(--text-color);
     overflow-x: hidden;
     transition: background-color 0.4s ease, color 0.4s ease;
-    overflow-x: clip;               /* ← NEW: reinforces the html-level rule on mobile */
+    overflow-x: clip;
 }
 
 .gradient-text {
@@ -189,15 +189,18 @@ body.menu-open {
     overflow: hidden;
 }
 
-body.menu-open .navbar {
+/* ✅ FIXED: backdrop-filter removed to prevent containing-block bug */
+body.menu-open .navbar,
+body.menu-open .navbar.scrolled {
     background-color: var(--nav-bg);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-body.light-mode.menu-open .navbar {
+body.light-mode.menu-open .navbar,
+body.light-mode.menu-open .navbar.scrolled {
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
@@ -411,7 +414,7 @@ body.light-mode.menu-open .navbar {
     width: 100%;
     scrollbar-width: none; 
     scroll-behavior: smooth;
-    overscroll-behavior-x: contain;  /* ← NEW: stops carousel swipe from chaining to page */
+    overscroll-behavior-x: contain;
 }
 
 .projects-wrapper::-webkit-scrollbar { display: none; }
@@ -838,7 +841,7 @@ body.light-mode .footer-bottom {
 @media (max-width: 900px) {
     :root { --nav-height: 75px; }
 
-    /* Disable scroll-snap on mobile (can be janky on short viewports) */
+    /* Disable scroll-snap on mobile */
     html { scroll-snap-type: none; }
     header[id], section[id] { scroll-snap-align: none; }
 
@@ -859,6 +862,7 @@ body.light-mode .footer-bottom {
         left: 0;
         width: 100%;
         height: calc(100vh - var(--nav-height));
+        height: calc(100dvh - var(--nav-height));
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
@@ -909,7 +913,7 @@ body.light-mode .footer-bottom {
         border-left: 3px solid var(--primary-color);
     }
 
-    /* Hero: image on top, text below, centered */
+    /* Hero */
     .hero {
         flex-direction: column-reverse;
         justify-content: center;
@@ -942,7 +946,6 @@ body.light-mode .footer-bottom {
     .about-content { max-width: 100%; }
     .about-content h2 { font-size: clamp(1.7rem, 6vw, 2.2rem); }
 
-    /* Section spacing */
     .section-title { font-size: clamp(1.7rem, 6vw, 2.1rem); margin-bottom: 25px; }
 
     /* Skills */
@@ -981,7 +984,6 @@ body.light-mode .footer-bottom {
 
     .project-tags span { font-size: 0.75rem; padding: 5px 12px; }
 
-    /* Show pagination dots on mobile */
     .projects-dots { display: flex; }
 
     /* Contact */
