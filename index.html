@@ -20,9 +20,12 @@
             <img src="assets/images/logo.png" alt="AJ Logo" class="logo-img">
         </div>
         <ul class="nav-links" id="nav-links">
-            <button class="close-menu-btn" id="close-menu-btn" aria-label="Close Menu">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+            <!-- ✅ FIXED: Wrapped X button in an <li> -->
+            <li class="mobile-close-li">
+                <button class="close-menu-btn" id="close-menu-btn" aria-label="Close Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </li>
             
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
