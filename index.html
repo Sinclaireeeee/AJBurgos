@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ | Computer Engineer</title>
+
+    <!-- ✅ Favicon — uses the same logo.png -->
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <link rel="apple-touch-icon" href="assets/images/logo.png">
+
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to your CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <img src="assets/images/logo.png" alt="AJ Logo" class="logo-img">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="btn-nav" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="hero">
+        <div class="hero-content reveal-item">
+            <h1>Hi, It's <span class="gradient-text">AJ</span></h1>
+            <h2>I'm a <span class="gradient-text">Computer Engineer</span></h2>
+            <p class="placeholder-text">
+                A curious and problem-solving individual who loves turning ideas into practical, working solutions. Always eager to learn, stay organized, and take on new challenges.
+            </p>
+            
+            <div class="social-icons">
+                <a href="https://github.com/Sinclaireeeee" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/aaron-jaye-burgos" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.facebook.com/aaron.burgos.3551" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/aajayebee_?dmpr=eTl4Nzkyazk4d3h0" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Let's Connect <i class="fa-solid fa-arrow-right" style="margin-left: 8px; font-size: 0.9rem;"></i></a>
+            </div>
+        </div>
+
+        <div class="hero-image reveal-item delay-1">
+            <div class="glow-circle float-anim">
+                <img src="assets/images/profile.jpg" alt="AJ Profile Picture" class="profile-pic">
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
+        <div class="about-image reveal-left">
+            <div class="glow-circle float-anim">
+                <img src="assets/images/about-img.jpg" alt="About AJ" class="about-pic">
+            </div>
+        </div>
+
+        <div class="about-content reveal-right delay-1">
+            <h2>About <span class="gradient-text">Me</span></h2>
+            <p class="placeholder-text">
+                As a passionate Computer Engineering graduate, I love turning complex problems into innovative hardware and software solutions. My background includes hands-on experience in programming, system development, database systems, and hardware-software integration.
+                <br><br>
+                I thrive in collaborative environments, bringing strong adaptability, communication, and teamwork skills to every project. I am eager to contribute to impactful engineering solutions while continuously learning and growing as a professional.
+            </p>
+            <a href="https://drive.google.com/file/d/1uMt29NwvcCK-jv-o5du5kWXsA4aCztmR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <i class="fa-solid fa-eye" style="margin-right: 8px;"></i> View My CV
+            </a>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills">
+        <h2 class="section-title reveal-item">My <span class="gradient-text">Skills</span></h2>
+        
+        <div class="skills-wrapper">
+            
+            <!-- Card 1: Programming -->
+            <div class="skill-column reveal-item delay-1">
+                <div class="card-header">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Programming</h3>
+                </div>
+                <div class="skill-items-grid">
+                    <div class="skill-item">
+                        <i class="fa-brands fa-python"></i>
+                        <span>Python</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-c"></i>
+                        <span>C / C++</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-hashtag"></i>
+                        <span>C#</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-brands fa-js"></i>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-brands fa-html5"></i>
+                        <span>HTML / CSS</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-brands fa-php"></i>
+                        <span>PHP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Tools & Software -->
+            <div class="skill-column reveal-item delay-2">
+                <div class="card-header">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <h3>Tools & Software</h3>
+                </div>
+                <div class="skill-items-grid">
+                    <div class="skill-item">
+                        <i class="fa-solid fa-file-word"></i>
+                        <span>Microsoft Office</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-brands fa-google"></i>
+                        <span>Google Workspace</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-brands fa-github"></i>
+                        <span>Git / GitHub</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-palette"></i>
+                        <span>Canva</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-brands fa-slack"></i>
+                        <span>Slack</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>AI Tools</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Data & Databases -->
+            <div class="skill-column reveal-item delay-2">
+                <div class="card-header">
+                    <i class="fa-solid fa-database"></i>
+                    <h3>Data & Databases</h3>
+                </div>
+                <div class="skill-items-grid">
+                    <div class="skill-item">
+                        <i class="fa-solid fa-server"></i>
+                        <span>SQL / MySQL</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-table"></i>
+                        <span>Database Management</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-keyboard"></i>
+                        <span>Data Entry</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <span>Data Organization</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Other Skills -->
+            <div class="skill-column reveal-item delay-2">
+                <div class="card-header">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h3>Other Skills</h3>
+                </div>
+                <div class="skill-items-grid">
+                    <div class="skill-item">
+                        <i class="fa-solid fa-computer"></i>
+                        <span>Computer Hardware</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-plug"></i>
+                        <span>Electronics</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>Robotics</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>Technical Troubleshooting</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>Documentation</span>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Teamwork</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects">
+        <h2 class="section-title reveal-item">My <span class="gradient-text">Projects</span></h2>
+        
+        <div class="projects-carousel-container reveal-item delay-1">
+            <button class="outer-nav-btn prev-project-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            
+            <div class="projects-wrapper">
+                
+                <!-- Project Card 1 (DDRS Project) -->
+                <div class="project-card">
+                    <div class="project-carousel">
+                        <div class="carousel-track">
+                            <img src="assets/images/DDRS0.png" alt="DDRS Image 1" class="slide active">
+                            <img src="assets/images/DDRS1.png" alt="DDRS Image 2" class="slide">
+                            <img src="assets/images/DDRS2.png" alt="DDRS Image 3" class="slide">
+                            <img src="assets/images/DDRS3.png" alt="DDRS Image 4" class="slide">
+                            <img src="assets/images/DDRS4.png" alt="DDRS Image 5" class="slide">
+                            <img src="assets/images/DDRS5.png" alt="DDRS Image 6" class="slide">
+                            <img src="assets/images/DDRS6.png" alt="DDRS Image 7" class="slide">
+                            <img src="assets/images/DDRS7.png" alt="DDRS Image 8" class="slide">
+                            <img src="assets/images/DDRS8.png" alt="DDRS Image 9" class="slide">
+                            <img src="assets/images/DDRS9.png" alt="DDRS Image 10" class="slide">
+                            <img src="assets/images/DDRS10.png" alt="DDRS Image 11" class="slide">
+                            <img src="assets/images/DDRS11.png" alt="DDRS Image 12" class="slide">
+                        </div>
+                        
+                        <button class="carousel-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="carousel-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    
+                    <div class="project-info">
+                        <h3>Kiosk-Based Confidential Documents Deposit and Retrieval System</h3>
+                        <p>A secure document management system developed for the College of Engineering at Pamantasan ng Cabuyao. It uses a touchscreen kiosk, QR code verification, electronic lockers, a centralized database, and web-based monitoring to allow users to securely submit, track, and retrieve confidential academic documents. The system also includes appointment scheduling to help improve coordination with document signatories.</p>
+                        <div class="project-tags">
+                            <span><i class="fa-brands fa-php"></i> PHP</span>
+                            <span><i class="fa-brands fa-python"></i> Python</span>
+                            <span><i class="fa-solid fa-code"></i> C++</span>
+                            <span><i class="fa-solid fa-database"></i> MySQL</span>
+                            <span><i class="fa-brands fa-html5"></i> HTML</span>
+                            <span><i class="fa-brands fa-css3-alt"></i> CSS</span>
+                            <span><i class="fa-brands fa-js"></i> JS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 (Personal Portfolio) -->
+                <div class="project-card">
+                    <div class="project-carousel">
+                        <div class="carousel-track">
+                            <img src="assets/images/Portfolio1.png" alt="Portfolio Image 1" class="slide active">
+                            <img src="assets/images/Portfolio2.png" alt="Portfolio Image 2" class="slide">
+                            <img src="assets/images/Portfolio3.png" alt="Portfolio Image 3" class="slide">
+                            <img src="assets/images/Portfolio4.png" alt="Portfolio Image 4" class="slide">
+                            <img src="assets/images/Portfolio5.png" alt="Portfolio Image 5" class="slide">
+                        </div>
+                        <button class="carousel-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="carousel-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    
+                    <div class="project-info">
+                        <h3>AJ Portfolio — Personal Website</h3>
+                        <p>A personal website built to give recruiters, collaborators, and anyone curious a clear and engaging picture of who I am as a Computer Engineer and not just a list of skills, but the story behind them. It serves as my digital handshake, a single place where visitors can quickly understand my background, explore the projects I've built, see how I think, and reach out to connect. More than just a resume, it's a living, breathing showcase that reflects my attention to detail and the care I put into every product I create.</p>
+                        <div class="project-tags">
+                            <span><i class="fa-brands fa-html5"></i> HTML</span>
+                            <span><i class="fa-brands fa-css3-alt"></i> CSS</span>
+                            <span><i class="fa-brands fa-js"></i> JavaScript</span>
+                            <span><i class="fa-solid fa-pen-nib"></i> UI/UX</span>
+                            <span><i class="fa-solid fa-mobile-screen"></i> Responsive</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <button class="outer-nav-btn next-project-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <h2 class="section-title reveal-item">Contact <span class="gradient-text">Me</span></h2>
+        
+        <div class="contact-wrapper reveal-item delay-1">
+            <form action="https://formspree.io/f/mjywdjgj" method="POST" class="contact-form" id="contactForm">
+                <div class="contact-left">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="tel" name="phone" placeholder="Phone Number (Optional)">
+                    <input type="text" name="subject" placeholder="Subject" required>
+                </div>
+                <div class="contact-right">
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn-primary submit-btn">Send Message <i class="fa-solid fa-paper-plane" style="margin-left: 8px;"></i></button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- SIMPLIFIED FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text reveal-horizontal">
+                I'm currently open to exciting new opportunities! Whether you have a question, a potential project, or just want to connect, my inbox is always open. I'd love to hear from you and explore how we might work together.
+            </p>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; AJ2026 | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="image-lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <button class="lightbox-btn prev-lightbox-btn"><i class="fa-solid fa-chevron-left"></i></button>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="Zoomed Project Image">
+        <button class="lightbox-btn next-lightbox-btn"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
