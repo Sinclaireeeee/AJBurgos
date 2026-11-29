@@ -189,7 +189,6 @@ body.menu-open {
     overflow: hidden;
 }
 
-/* ✅ FIXED: backdrop-filter removed to prevent containing-block bug */
 body.menu-open .navbar,
 body.menu-open .navbar.scrolled {
     background-color: var(--nav-bg);
@@ -847,6 +846,8 @@ body.light-mode .footer-bottom {
 
     .navbar {
         padding: 10px 5%;
+        /* Ensure navbar is the containing block for the absolute menu */
+        position: sticky;
     }
 
     .logo-img { height: 55px; }
@@ -855,10 +856,11 @@ body.light-mode .footer-bottom {
         display: flex;
     }
 
-    /* Slide-in mobile menu */
+    /* ✅ FIXED: absolute (not fixed) so it always sits below the navbar,
+       regardless of backdrop-filter on .navbar.scrolled */
     .nav-links {
-        position: fixed;
-        top: var(--nav-height);
+        position: absolute;
+        top: 100%;
         left: 0;
         width: 100%;
         height: calc(100vh - var(--nav-height));
