@@ -14,25 +14,38 @@ themeToggleBtn.addEventListener('click', () => {
     }
 });
 
-// --- MOBILE HAMBURGER MENU ---
+// --- MOBILE HAMBURGER MENU (Lag-free & Jump-free) ---
 const hamburger = document.getElementById('hamburger');
 const hamburgerIcon = hamburger.querySelector('i');
 const navLinksList = document.querySelectorAll('.nav-links a');
+const navbar = document.getElementById('navbar');
+
+let savedScrollY = 0;
+
+function openMenu() {
+    // Save current scroll position
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+
+    // ✅ PERF FIX: Set CSS variable (CSS handles the position:fixed lock)
+    document.documentElement.style.setProperty('--scroll-y', `${savedScrollY}px`);
+
+    // Single class toggle
+    document.body.classList.add('menu-open');
+
+    hamburger.classList.add('active');
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburgerIcon.classList.replace('fa-bars', 'fa-xmark');
+}
 
 function closeMenu() {
     document.body.classList.remove('menu-open');
+
     hamburger.classList.remove('active');
     hamburger.setAttribute('aria-expanded', 'false');
-    hamburgerIcon.classList.remove('fa-xmark');
-    hamburgerIcon.classList.add('fa-bars');
-}
+    hamburgerIcon.classList.replace('fa-xmark', 'fa-bars');
 
-function openMenu() {
-    document.body.classList.add('menu-open');
-    hamburger.classList.add('active');
-    hamburger.setAttribute('aria-expanded', 'true');
-    hamburgerIcon.classList.remove('fa-bars');
-    hamburgerIcon.classList.add('fa-xmark');
+    // ✅ PERF FIX: Instant scroll restore (bypasses `scroll-behavior: smooth` on <html>)
+    window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' });
 }
 
 hamburger.addEventListener('click', () => {
@@ -48,30 +61,28 @@ navLinksList.forEach(link => {
     link.addEventListener('click', closeMenu);
 });
 
-// Close menu when clicking outside (on the backdrop area)
+// Close on outside click
 document.addEventListener('click', (e) => {
     if (document.body.classList.contains('menu-open')) {
-        const clickedInsideNav = navbar.contains(e.target);
-        if (!clickedInsideNav) closeMenu();
+        if (!navbar.contains(e.target)) closeMenu();
     }
 });
 
-// Close menu on Escape key
+// Close on Escape key
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
         closeMenu();
     }
 });
 
-// Close menu if viewport resizes back to desktop
+// Close if viewport resizes back to desktop
 window.addEventListener('resize', () => {
     if (window.innerWidth > 900 && document.body.classList.contains('menu-open')) {
         closeMenu();
     }
 });
 
-// --- NAVBAR + ACTIVE-SECTION (rAF-throttled scroll handler) ---
-const navbar = document.getElementById('navbar');
+// --- NAVBAR + ACTIVE-SECTION ---
 const sections = document.querySelectorAll('header[id], section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 
@@ -142,7 +153,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 revealItems.forEach(item => revealObserver.observe(item));
 
-// --- INNER PROJECT CAROUSEL (IMAGES) ---
+// --- INNER PROJECT CAROUSEL ---
 const carousels = document.querySelectorAll('.project-carousel');
 
 carousels.forEach(carousel => {
@@ -181,7 +192,7 @@ carousels.forEach(carousel => {
     }
 });
 
-// --- OUTER PROJECT CAROUSEL (SCROLLING SIDEWAYS) + MOBILE DOTS ---
+// --- OUTER PROJECT CAROUSEL + MOBILE DOTS ---
 const projectsWrapper = document.querySelector('.projects-wrapper');
 const prevProjectBtn = document.querySelector('.prev-project-btn');
 const nextProjectBtn = document.querySelector('.next-project-btn');
@@ -234,7 +245,6 @@ if (projectsWrapper && prevProjectBtn && nextProjectBtn) {
 if (projectsWrapper && projectsDots) {
     const projectCards = projectsWrapper.querySelectorAll('.project-card');
 
-    // Build the dots dynamically
     projectCards.forEach((card, i) => {
         const dot = document.createElement('button');
         dot.classList.add('projects-dot');
@@ -249,7 +259,6 @@ if (projectsWrapper && projectsDots) {
 
     const dots = projectsDots.querySelectorAll('.projects-dot');
 
-    // Update active dot on scroll
     projectsWrapper.addEventListener('scroll', () => {
         const scrollPos = projectsWrapper.scrollLeft;
         const cardWidth = projectsWrapper.clientWidth;
@@ -266,7 +275,7 @@ if (projectsWrapper && projectsDots) {
     }, { passive: true });
 }
 
-// --- LIGHTBOX LOGIC ---
+// --- LIGHTBOX ---
 const lightbox = document.getElementById('image-lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 const closeLightbox = document.querySelector('.close-lightbox');
@@ -320,14 +329,10 @@ prevLightboxBtn.addEventListener('click', (e) => {
     }
 });
 
-closeLightbox.addEventListener('click', () => {
-    lightbox.classList.remove('show');
-});
+closeLightbox.addEventListener('click', () => { lightbox.classList.remove('show'); });
 
 lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-        lightbox.classList.remove('show');
-    }
+    if (e.target === lightbox) lightbox.classList.remove('show');
 });
 
 document.addEventListener('keydown', (e) => {
@@ -356,7 +361,7 @@ const handleSwipe = () => {
     if (touchEndX > touchStartX + swipeThreshold) prevLightboxBtn.click();
 };
 
-// --- CONTACT FORM HANDLING (FORMSPREE) ---
+// --- CONTACT FORM ---
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
