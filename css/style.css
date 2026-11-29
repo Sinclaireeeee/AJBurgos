@@ -33,6 +33,7 @@ html {
     scroll-padding-top: var(--nav-height);
     scrollbar-width: thin;
     scrollbar-color: var(--primary-color) var(--bg-color);
+    overflow-x: clip;               /* ← NEW: prevents horizontal page swipe */
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -54,6 +55,7 @@ body {
     color: var(--text-color);
     overflow-x: hidden;
     transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: clip;               /* ← NEW: reinforces the html-level rule on mobile */
 }
 
 .gradient-text {
@@ -409,6 +411,7 @@ body.light-mode.menu-open .navbar {
     width: 100%;
     scrollbar-width: none; 
     scroll-behavior: smooth;
+    overscroll-behavior-x: contain;  /* ← NEW: stops carousel swipe from chaining to page */
 }
 
 .projects-wrapper::-webkit-scrollbar { display: none; }
