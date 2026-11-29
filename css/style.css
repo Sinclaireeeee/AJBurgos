@@ -28,7 +28,7 @@ body.light-mode {
 }
 
 html {
-    scroll-behavior: smooth;
+    /* ✅ Removed scroll-behavior: smooth; JS now handles the smooth scrolling */
     scroll-snap-type: y proximity;
     scroll-padding-top: var(--nav-height);
     scrollbar-width: thin;
@@ -74,8 +74,6 @@ body {
     height: var(--nav-height); 
     background-color: transparent; 
     z-index: 1000;
-    /* ✅ PERF FIX: Only transition specific properties. 
-       Transitions on 'all' cause massive lag when opening the menu. */
     transition: background-color 0.4s ease, 
                 box-shadow 0.4s ease, 
                 border-bottom-color 0.4s ease;
@@ -167,7 +165,6 @@ body.light-mode .navbar.scrolled {
     align-items: center;
     justify-content: center;
     transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-    /* ✅ PERF FIX: Removes 300ms mobile tap delay & highlight flash */
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
@@ -179,7 +176,8 @@ body.light-mode .navbar.scrolled {
     border-color: var(--primary-color);
 }
 
-/* ✅ FIX: CSS-driven body scroll lock. JS sets the --scroll-y variable. */
+.close-menu-btn { display: none; }
+
 body.menu-open {
     position: fixed;
     top: calc(var(--scroll-y, 0px) * -1);
@@ -787,7 +785,6 @@ body.light-mode .footer-bottom { border-top: 1px solid rgba(0, 0, 0, 0.1); }
     .logo-img { height: 55px; }
     .hamburger { display: flex; }
 
-    /* Remove backdrop-filter from mobile navbar entirely */
     .navbar.scrolled {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
@@ -801,7 +798,6 @@ body.light-mode .footer-bottom { border-top: 1px solid rgba(0, 0, 0, 0.1); }
         box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
     }
 
-    /* Force navbar to top when body is locked */
     body.menu-open .navbar,
     body.menu-open .navbar.scrolled {
         position: fixed;
@@ -825,23 +821,45 @@ body.light-mode .footer-bottom { border-top: 1px solid rgba(0, 0, 0, 0.1); }
         align-items: center;
         justify-content: flex-start;
         gap: 0;
-        transform: translateX(100%);
+        transform: translateY(-10px);
         opacity: 0;
         visibility: hidden;
-        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.3s ease,
-                    visibility 0.3s ease;
+        transition: transform 0.2s ease-out, 
+                    opacity 0.2s ease-out, 
+                    visibility 0.2s ease-out;
         z-index: 999;
         overflow-y: auto;
         overscroll-behavior-y: contain;
-        /* ✅ PERF FIX: Pre-computes the slide animation layer for GPU */
         will-change: transform, opacity;
     }
 
     body.menu-open .nav-links {
-        transform: translateX(0);
+        transform: translateY(0);
         opacity: 1;
         visibility: visible;
+    }
+
+    .close-menu-btn {
+        display: flex;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: var(--text-color);
+        font-size: 1.2rem;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+        z-index: 1000;
+    }
+    .close-menu-btn:hover {
+        background: rgba(59, 130, 246, 0.2);
+        color: var(--primary-color);
     }
 
     .nav-links li { width: 100%; text-align: center; }
