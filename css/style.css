@@ -835,7 +835,9 @@ body.light-mode .footer-bottom { border-top: 1px solid rgba(0, 0, 0, 0.1); }
         transform: scale(1.05);
     }
 
-    .nav-links li { width: 100%; text-align: center; }
+    /* ✅ FIX: :not(.mobile-close-li) stops the X button from inheriting
+       width: 100%, which was overriding right: 5% and centering it. */
+    .nav-links li:not(.mobile-close-li) { width: 100%; text-align: center; }
 
     .nav-links a {
         display: block;
